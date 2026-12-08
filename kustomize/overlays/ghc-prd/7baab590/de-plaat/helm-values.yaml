@@ -32,7 +32,7 @@ spec:
           type: RuntimeDefault
       image:
         repository: ghcr.io/colibriblack/de-plaat
-        tag: sha-795f601fe5820dbeec07112fb6d46c8162767312@sha256:99bd276124df77d9cf4b8035b8f52930fc0c3cd62526f2638224e3ce1f51b842
+        tag: sha-a1896613bca3b9e5776722a23cdc2582b483713e@sha256:56a7fea2c6357fa707fc3bf34ed2fc4ef45a86cf5d3ee17a4110cbebc751597c
       ports:
         - containerPort: 8080
           name: http
