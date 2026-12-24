@@ -1,0 +1,74 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: my-application
+spec:
+  chart:
+    spec:
+      sourceRef:
+        name: bettinahaehner
+        namespace: ghc-nsp-7baab590-privat-bettinahaehner
+      version: 6.16.1
+  install:
+    remediation:
+      retries: 3
+  releaseName: bettinahaehner
+  serviceAccountName: ghc-nsp-7baab590-privat-bettinahaehner-flux
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    applicationName: bettinahaehner
+    deployment:
+      automountServiceAccountToken: false
+      containerSecurityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      image:
+        repository: ghcr.io/colibriblack/bettinahaehner
+        tag: sha-0cb21f275d67db6056013d2d7458b63c5e6e4ff8@sha256:6a1627abb069b02dc833da8503c6042b85d3f9d070df29467c55890c83833f45
+      imagePullSecrets:
+        - name: ghcr-pull
+      ports:
+        - containerPort: 8080
+          name: http
+      volumes:
+        tmp:
+          emptyDir:
+            sizeLimit: 64Mi
+      volumeMounts:
+        tmp:
+          mountPath: /tmp
+      replicas: 1
+      resources:
+        limits:
+          memory: 128Mi
+        requests:
+          cpu: 50m
+          memory: 128Mi
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+    ingress:
+      enabled: false
+    rbac:
+      serviceAccount:
+        enabled: false
+        name: ghc-nsp-7baab590-privat-bettinahaehner-workload
+    service:
+      ports:
+        - name: http
+          port: 8080
+          targetPort: 8080
+      type: ClusterIP

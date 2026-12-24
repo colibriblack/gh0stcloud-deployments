@@ -1,0 +1,17 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: prd-7baab590-bettinahaehner
+  namespace: ghc-nsp-7baab590-privat-bettinahaehner
+spec:
+  interval: 10m
+  path: ./kustomize/overlays/ghc-prd/7baab590/bettinahaehner
+  prune: true
+  retryInterval: 1m
+  serviceAccountName: ghc-nsp-7baab590-privat-bettinahaehner-flux
+  sourceRef:
+    kind: GitRepository
+    name: ghc-git-7baab590-privat
+    namespace: flux-system
+  timeout: 10m
+  wait: true
