@@ -28,4 +28,5 @@ patches:
       version: v1
 resources:
   - ../../../../base/apps/generic
+  - ingress-domain.yaml
   - externalsecret-ghcr-pull.yaml
