@@ -31,4 +31,4 @@ spec:
     - hosts:
         - bettinahaehner.de
         - www.bettinahaehner.de
-      secretName: bettinahaehner-de-tls
+      secretName: bettinahaehner-de-www-tls
