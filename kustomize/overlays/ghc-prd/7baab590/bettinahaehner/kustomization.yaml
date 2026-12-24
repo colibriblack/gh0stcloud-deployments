@@ -20,7 +20,12 @@ patches:
       kind: HelmRepository
       name: my-application
       version: v1
-  - path: ingress-host.yaml
+  - patch: |-
+      $patch: delete
+      apiVersion: networking.k8s.io/v1
+      kind: Ingress
+      metadata:
+        name: my-application
     target:
       group: networking.k8s.io
       kind: Ingress
