@@ -32,11 +32,18 @@ spec:
           type: RuntimeDefault
       image:
         repository: ghcr.io/colibriblack/de-plaat
-        tag: sha-377e12b21abdfe46ed436111740592c3da87f810
+        tag: sha-b38427db43d5053b83294c3f76eb03f395b63b8a@sha256:a3454ce5b5aee01d83657a82d047a098e380ec6c4037e75165da844941298f58
       ports:
         - containerPort: 8080
           name: http
       replicas: 1
+      volumes:
+        tmp:
+          emptyDir:
+            sizeLimit: 64Mi
+      volumeMounts:
+        tmp:
+          mountPath: /tmp
       resources:
         limits:
           memory: 512Mi
